@@ -3,11 +3,11 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
-neoForge.version = "26.3.0.99"
-version = '1.12.0'
+neoForge.version = "26.4.0.15-beta"
+version = '1.13.0'
 group = 'dev.gigaherz.enderthing'
 base.archivesName = "Enderthing-${neoForge.minecraftVersion}"
 
@@ -68,10 +68,10 @@ repositories {
 }
 
 dependencies {
-    compileOnly "mezz.jei:jei-26.3-common-api:31.17.0.95"
-    runtimeOnly "mezz.jei:jei-26.3-common:31.17.0.95"
-    compileOnly "mezz.jei:jei-26.3-neoforge-api:31.17.0.95"
-    runtimeOnly "mezz.jei:jei-26.3-neoforge:31.17.0.95"
+    compileOnly "mezz.jei:jei-26.4-common-api:32.2.0.2"
+    runtimeOnly "mezz.jei:jei-26.4-common:32.2.0.2"
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.2.0.2"
+    runtimeOnly "mezz.jei:jei-26.4-neoforge:32.2.0.2"
     //runtimeOnly("com.refinedmods.refinedstorage:refinedstorage-neoforge:3.0.0-beta.6")
 }
 

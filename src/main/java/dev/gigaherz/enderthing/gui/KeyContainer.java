@@ -153,7 +153,7 @@ public class KeyContainer extends AbstractContainerMenu
         {
             for (int k = 0; k < 9; ++k)
             {
-                this.addSlot(new Slot(inventory, k + j * 9, 8 + k * 18, 18 + j * 18));
+                this.addSlot(new Slot(inventory, k + j * 9, 8 + k * 18, 18 + j * 18, Slot.Section.CONTAINER));
             }
         }
 
@@ -168,18 +168,18 @@ public class KeyContainer extends AbstractContainerMenu
             {
                 int slot = px + py * 9 + 9;
                 if (slot == lockedSlot)
-                    this.addSlot(new LockedSlot(playerInventory, slot, 8 + px * 18, 103 + py * 18 - 18));
+                    this.addSlot(new LockedSlot(playerInventory, slot, 8 + px * 18, 103 + py * 18 - 18, Slot.Section.INVENTORY));
                 else
-                    this.addSlot(new Slot(playerInventory, slot, 8 + px * 18, 103 + py * 18 - 18));
+                    this.addSlot(new Slot(playerInventory, slot, 8 + px * 18, 103 + py * 18 - 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int slot = 0; slot < 9; ++slot)
         {
             if (slot == lockedSlot)
-                this.addSlot(new LockedSlot(playerInventory, slot, 8 + slot * 18, 143));
+                this.addSlot(new LockedSlot(playerInventory, slot, 8 + slot * 18, 143, Slot.Section.HOTBAR));
             else
-                this.addSlot(new Slot(playerInventory, slot, 8 + slot * 18, 143));
+                this.addSlot(new Slot(playerInventory, slot, 8 + slot * 18, 143, Slot.Section.HOTBAR));
         }
     }
 

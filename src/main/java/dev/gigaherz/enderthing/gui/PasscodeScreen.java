@@ -6,13 +6,13 @@ import dev.gigaherz.enderthing.KeyUtils;
 import dev.gigaherz.enderthing.network.SetItemKey;
 import joptsimple.internal.Strings;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -185,10 +185,10 @@ public class PasscodeScreen extends AbstractContainerScreen<PasscodeContainer>
     }
 
     @Override // render
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(GuiGraphicsExtractor graphics)
     {
-        this.extractBackground(graphics, mouseX, mouseY, partialTicks);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        this.extractBackground(graphics);
+        super.extractRenderState(graphics);
 
         //Lighting.turnBackOn();
         for (int i = 0; i < itemPasscode.size(); i++)
@@ -200,19 +200,18 @@ public class PasscodeScreen extends AbstractContainerScreen<PasscodeContainer>
             graphics.item(preview, leftPos + imageWidth - 58, topPos + 97);
         //Lighting.turnOff();
 
-        this.extractTooltip(graphics, mouseX, mouseY); // draw tooltips
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
+    public void extractBackground(GuiGraphicsExtractor graphics)
     {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override // foreground
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym)
+    protected void extractLabels(GuiGraphicsExtractor graphics)
     {
-        super.extractLabels(graphics, xm, ym);
+        super.extractLabels(graphics);
 
         graphics.text(font, getKeyFormatted("Current key", menu.keyHolder.get(), "<not set>"), 10, 22, 0xd8d8d8, true);
         graphics.text(font, Component.literal("Click on some items to set a key... "), 10, 35, 0xd8d8d8, true);

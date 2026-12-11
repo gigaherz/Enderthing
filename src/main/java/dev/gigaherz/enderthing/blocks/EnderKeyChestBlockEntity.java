@@ -8,6 +8,7 @@ import dev.gigaherz.enderthing.gui.KeyContainer;
 import dev.gigaherz.enderthing.storage.EnderInventory;
 import dev.gigaherz.enderthing.storage.InventoryManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -220,7 +221,7 @@ public class EnderKeyChestBlockEntity extends BlockEntity implements LidBlockEnt
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider pRegistries)
+    public CompoundTag getUpdateTag(HolderGetter.Provider pRegistries)
     {
         return saveWithoutMetadata(pRegistries);
     }

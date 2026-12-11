@@ -2,10 +2,12 @@ package dev.gigaherz.enderthing.gui;
 
 import dev.gigaherz.enderthing.blocks.EnderKeyChestBlockEntity;
 import dev.gigaherz.enderthing.util.ILongAccessor;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
@@ -49,7 +51,13 @@ public class Containers
         player.openMenu(new SimpleMenuProvider(
                 provider,
                 getDisplayName(isPrivate)
-        ), packet -> packet.writeInt(slot));
+        ) {
+            @Override
+            public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer)
+            {
+                buffer.writeInt(slot);
+            }
+        });
         player.awardStat(Stats.OPEN_ENDERCHEST);
     }
 
@@ -58,9 +66,13 @@ public class Containers
         player.openMenu(new SimpleMenuProvider(
                 (id, inv, p) -> new PasscodeContainer(id, inv, code, previewBase),
                 Component.translatable(CODE_TITLE)
-        ), packet -> {
-            packet.writeLong(code.get());
-            ItemStack.STREAM_CODEC.encode(packet, previewBase);
+        ) {
+            @Override
+            public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer)
+            {
+                buffer.writeLong(code.get());
+                ItemStack.STREAM_CODEC.encode(buffer, previewBase);
+            }
         });
     }
 }

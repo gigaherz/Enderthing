@@ -24,9 +24,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -47,7 +45,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -61,14 +58,10 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.internal.NeoForgeAdvancementProvider;
-import net.neoforged.neoforge.common.data.internal.NeoForgeLootDataProvider;
-import net.neoforged.neoforge.common.data.internal.NeoForgeRecipeProvider;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
@@ -92,9 +85,9 @@ public class Enderthing
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, MODID);
-    private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, MODID);
-    private static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(BuiltInRegistries.MENU, MODID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
+    private static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, MODID);
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public static final DeferredBlock<EnderKeyChestBlock>
@@ -173,8 +166,6 @@ public class Enderthing
 
         gen.addProvider(true, new BlockTagGens(gen.getPackOutput(), event.getReloadableLookupProvider()));
         gen.addProvider(true, new ItemTagGens(gen.getPackOutput(), event.getReloadableLookupProvider()));
-
-
         gen.addProvider(true, new ModelsAndClientItems(gen.getPackOutput()));
     }
 
@@ -394,16 +385,6 @@ public class Enderthing
                 this.add(KEY_CHEST.get(), this::droppingWithContents);
             }
 
-            protected LootTable.Builder dropping(Block block, LootItemCondition.Builder condition, LootPoolEntryContainer.Builder<?> alternativeEntry)
-            {
-                return LootTable.lootTable()
-                        .withPool(LootPool.lootPool()
-                                .setRolls(ContextIntProviders.exactly(1))
-                                .add(LootItem
-                                        .lootTableItem(block).when(condition)
-                                        .otherwise(alternativeEntry)));
-            }
-
             protected LootTable.Builder droppingWithContents(Block block)
             {
                 return LootTable.lootTable()
@@ -428,15 +409,10 @@ public class Enderthing
                                                 )
                                 )
                         ).withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
-                                .add(withNoSilkTouchRandomly(block, Items.OBSIDIAN, ContextIntProviders.exactly(8)))
+                                .add(applyExplosionDecay(block, LootItem.lootTableItem(Items.OBSIDIAN)
+                                        .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(8)))).when(doesNotHaveSilkTouch()))
                         );
             }
-
-            protected LootPoolEntryContainer.Builder<?> withNoSilkTouchRandomly(Block block, ItemLike item, Holder<ContextIntProvider> range)
-            {
-                return applyExplosionDecay(block, LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(range))).when(doesNotHaveSilkTouch());
-            }
-
 
             @Override
             public Iterable<Block> getKnownBlocks()

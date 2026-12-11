@@ -39,7 +39,7 @@ import java.util.function.Supplier;
 
 public class KeyUtils
 {
-    public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES = DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, Enderthing.MODID);
+    public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, Enderthing.MODID);
 
     public static final Supplier<DataComponentType<UUID>> BINDING = DATA_COMPONENT_TYPES.register("binding", () ->
             DataComponentType.<UUID>builder().persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC).build()

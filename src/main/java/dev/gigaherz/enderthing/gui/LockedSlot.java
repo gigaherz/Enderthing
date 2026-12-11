@@ -9,9 +9,9 @@ import javax.annotation.Nullable;
 
 public class LockedSlot extends Slot
 {
-    public LockedSlot(Container inventoryIn, int index, int xPosition, int yPosition)
+    public LockedSlot(Container inventoryIn, int index, int xPosition, int yPosition, Section section)
     {
-        super(inventoryIn, index, xPosition, yPosition);
+        super(inventoryIn, index, xPosition, yPosition, section);
     }
 
     @Override

@@ -67,13 +67,13 @@ public class PasscodeContainer extends AbstractContainerMenu
             for (int px = 0; px < 9; ++px)
             {
                 int slot = px + py * 9 + 9;
-                this.addSlot(new LockedSlot(playerInventory, slot, xOffset + px * 18, yOffset + py * 18 - 18));
+                this.addSlot(new LockedSlot(playerInventory, slot, xOffset + px * 18, yOffset + py * 18 - 18, Slot.Section.INVENTORY));
             }
         }
 
         for (int slot = 0; slot < 9; ++slot)
         {
-            this.addSlot(new LockedSlot(playerInventory, slot, xOffset + slot * 18, yOffset + 40));
+            this.addSlot(new LockedSlot(playerInventory, slot, xOffset + slot * 18, yOffset + 40, Slot.Section.HOTBAR));
         }
     }
 
